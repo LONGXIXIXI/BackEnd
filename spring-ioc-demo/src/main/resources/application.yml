@@ -22,4 +22,21 @@ dbtypes:
     k2: kk2
     k3: kk3
 
+#logging:
+#  level:
+#    root: debug
+
+#配置日志文件的路径和文件名
+logging:
+  file:
+    name: logger/springboot.log
+  logback:
+    rollingpolicy:
+      max-file-size: 1KB
+      file-name-pattern: ${LOG_FILE}.%d{yyyy-MM-dd}.%i
+
+#日志文件分割
+
+
+
 
