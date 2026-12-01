@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shaoyi.mybatisdemo.mapper.UserInfoMapperXML">
+    <resultMap id="BaseMap" type="com.shaoyi.mybatisdemo.model.UserInfo">
+        <id column="id" property="id"></id>
+        <result column="delete_flag" property="deleteFlag"></result>
+        <result column="create_time" property="createTime"></result>
+        <result column="update_time" property="updateTime"></result>
+    </resultMap>
+    <update id="updateUserByCondition">
+        update user_info
+        <set>
+            <if test="username != null">
+                username = #{username},
+            </if>
+            <if test="age != null">
+                age = #{age},
+            </if>
+            <if test="gender!=null">
+                gender = #{gender},
+            </if>
+            <if test="deleteFlag != null">
+                delete_flag = #{deleteFlag}
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+    <select id="getList" resultType="com.shaoyi.mybatisdemo.model.UserInfo" resultMap="BaseMap">
+            select * from user_info
+    </select>
+    <select id="queryByCondition" resultType="com.shaoyi.mybatisdemo.model.UserInfo">
+        select * from user_info
+        <where>
+            <if test="age!=null">
+                age = #{age}
+            </if>
+            <if test="gender!=null">
+                AND gender = #{gender}
+            </if>
+            <if test="deleteFlag!=null">
+                AND delete_flag = #{deleteFlag}
+            </if>
+        </where>
+    </select>
+
+    <insert id="insertUser" useGeneratedKeys="true" keyProperty="id">
+        insert into user_info (username, password, age) values (#{username}, #{password}, #{age})
+    </insert>
+    <delete id="deleteUserById">
+        delete from user_info where id = #{id}
+    </delete>
+    <delete id="deleteByIds">
+        delete from user_info where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <insert id="insertUserInfoByCondition">
+        insert into user_info
+        <trim suffixOverrides="," prefix="(" suffix=")">
+            <if test="username != null">
+                username,
+            </if>
+            <if test="password != null">
+                `password`,
+            </if>
+            <if test="age != null">
+                age,
+            </if>
+            <if test="gender != null">
+                gender,
+            </if>
+            <if test="phone != null">
+                phone
+            </if>
+        </trim>
+        values
+        <trim suffixOverrides="," prefix="(" suffix=")">
+            <if test="username != null">
+                #{username},
+            </if>
+            <if test="password != null">
+                #{password},
+            </if>
+            <if test="age != null">
+                #{age},
+            </if>
+            <if test="gender != null">
+                #{gender},
+            </if>
+            <if test="phone != null">
+                #{phone}
+            </if>
+        </trim>
+    </insert>
+
+</mapper>

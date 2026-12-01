@@ -1,0 +1,10 @@
+2026-11-29T11:29:23.552+08:00  INFO 17452 --- [spring-ioc-demo] [main] c.s.s.SpringIocDemoApplication           : Starting SpringIocDemoApplication using Java 17.0.9 with PID 17452 (E:\Java\BackEnd\spring-ioc-demo\target\classes started by 14151 in E:\Java\BackEnd\spring-ioc-demo)
+2026-11-29T11:29:23.556+08:00  INFO 17452 --- [spring-ioc-demo] [main] c.s.s.SpringIocDemoApplication           : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T11:29:24.532+08:00  INFO 17452 --- [spring-ioc-demo] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-29T11:29:24.551+08:00  INFO 17452 --- [spring-ioc-demo] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T11:29:24.552+08:00  INFO 17452 --- [spring-ioc-demo] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-29T11:29:24.606+08:00  INFO 17452 --- [spring-ioc-demo] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 988 ms
+2026-11-29T11:29:24.954+08:00  INFO 17452 --- [spring-ioc-demo] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-29T11:29:24.958+08:00  INFO 17452 --- [spring-ioc-demo] [main] c.s.s.SpringIocDemoApplication           : Started SpringIocDemoApplication in 2.037 seconds (process running for 2.445)
+2026-11-29T11:30:14.962+08:00  INFO 17452 --- [spring-ioc-demo] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-29T11:30:15.047+08:00  INFO 17452 --- [spring-ioc-demo] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete

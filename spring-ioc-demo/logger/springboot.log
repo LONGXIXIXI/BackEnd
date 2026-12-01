@@ -1,0 +1,7 @@
+2026-11-29T11:43:01.561+08:00  INFO 25652 --- [spring-ioc-demo] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T11:43:01.566+08:00  INFO 25652 --- [spring-ioc-demo] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T11:43:01.568+08:00  INFO 25652 --- [spring-ioc-demo] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-29T11:43:01.608+08:00  INFO 25652 --- [spring-ioc-demo] [http-nio-8080-exec-1] c.s.s.controller.LoggerController2       : info
+2026-11-29T11:43:01.609+08:00 ERROR 25652 --- [spring-ioc-demo] [http-nio-8080-exec-1] c.s.s.controller.LoggerController2       : error
+2026-11-29T11:43:05.576+08:00  INFO 25652 --- [spring-ioc-demo] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-29T11:43:05.659+08:00  INFO 25652 --- [spring-ioc-demo] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
