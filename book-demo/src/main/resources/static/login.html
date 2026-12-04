@@ -41,11 +41,12 @@
                     "password":$("#password").val()
                 },
                 "success": function(result){
-                    if(result){
+                    if(result.data){
                         location.href="book_list.html";
                     }else{
                         alert("账号或密码不正确");
                     }
+
                 }
             })
         }

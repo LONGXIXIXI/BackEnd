@@ -63,6 +63,17 @@
     </div>
     <script type="text/javascript" src="js/jquery.min.js"></script>
     <script>
+        $.ajax({
+        type: "get",
+        url: "/user/checkLogin",
+        cache: false,
+        error: function(xhr) {
+            if (xhr.status === 401) {
+                location.replace("/login.html");
+            }
+        }
+    });
+
         function add() {
             $.ajax({
                 "type":"post",
@@ -77,8 +88,9 @@
                     }
                 },
                 "error": function(error){
-                    console,length(error)
+                    console.log(error)
                 }
+                
             });
         }
     </script>

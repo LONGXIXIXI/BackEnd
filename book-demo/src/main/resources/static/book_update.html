@@ -60,6 +60,16 @@
     <script type="text/javascript" src="js/jquery.min.js"></script>
     <script>
         $.ajax({
+        type: "get",
+        url: "/user/checkLogin",
+        cache: false,
+        error: function(xhr) {
+            if (xhr.status === 401) {
+                location.replace("/login.html");
+            }
+        }
+    });
+        $.ajax({
             "type":"post",
             "url":"/book/querybookbyid"+location.search,
             "success":function(bookInfo){
@@ -87,8 +97,10 @@
                         alert(result);
                     }
                 },
-                "error":function(error){
-                    console.log(error)
+                "error":function(xhr){
+                    if(xhr.status === 401){
+                        location.href = "login.html";
+                    }
                 }
             });
         }

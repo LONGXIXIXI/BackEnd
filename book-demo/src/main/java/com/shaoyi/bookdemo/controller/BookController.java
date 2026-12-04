@@ -45,16 +45,14 @@ public class BookController {
     @RequestMapping("/getlistbypage")
     public Result getListByPage(PageRequest pageRequest, HttpSession session){
         log.info("查询图书列表：pageRequest={}", pageRequest);
-        if(session.getAttribute("session_user_key") == null){
-            return Result.unlogin();
-        }
-
-        UserInfo userInfo = (UserInfo) session.getAttribute("session_user_key");
-        if(userInfo == null || userInfo.getId() < 0 || "".equals(userInfo.getUsername())){
-            return Result.unlogin();
-        }
-
-
+//        if(session.getAttribute("session_user_key") == null){
+//            return Result.unlogin();
+//        }
+//
+//        UserInfo userInfo = (UserInfo) session.getAttribute("session_user_key");
+//        if(userInfo == null || userInfo.getId() < 0 || "".equals(userInfo.getUsername())){
+//            return Result.unlogin();
+//        }
 
         PageResponse<BookInfo> pageResponse = bookService.getListByPage(pageRequest);
         return Result.success(pageResponse);
