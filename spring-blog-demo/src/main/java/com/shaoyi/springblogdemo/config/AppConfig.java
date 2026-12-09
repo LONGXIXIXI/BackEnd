@@ -1,0 +1,31 @@
+package com.shaoyi.springblogdemo.config;
+
+import com.shaoyi.springblogdemo.common.interceptor.LoginInterceptor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import java.util.List;
+
+@Configuration
+public class AppConfig implements WebMvcConfigurer {
+    @Autowired
+    private LoginInterceptor loginInterceptor;
+
+    private List<String> excludePath = List.of(
+            "/user/login",
+            "/**/*.html",
+            "/blog-editormd/**",
+            "/css/**",
+            "/js/**",
+            "/pic/**",
+            "favicon.ico"
+    );
+
+    @Override
+    public void addInterceptors(org.springframework.web.servlet.config.annotation.InterceptorRegistry registry) {
+        registry.addInterceptor(loginInterceptor)
+                .addPathPatterns("/**")
+                .excludePathPatterns(excludePath);
+    }
+}
